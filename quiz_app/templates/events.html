@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upcoming Events</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen py-12">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center mb-16">
+      <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight sm:text-5xl">
+        Upcoming Events
+      </h1>
+      <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500">
+        Join the community, learn new skills, and network with organizers.
+      </p>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      
+      {% for event in events %}
+      <article class="flex flex-col bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 overflow-hidden transform hover:-translate-y-1">
+        
+        <div class="bg-indigo-600 px-6 py-3 flex justify-between items-center">
+          <span class="text-indigo-100 font-medium text-sm tracking-wider uppercase">
+            {{ event.location }}
+          </span>
+          <div class="flex items-center text-white font-bold bg-indigo-500 bg-opacity-30 px-3 py-1 rounded-full text-xs">
+            📅 {{ event.date|date:"M d, Y" }}
+          </div>
+        </div>
+
+        <div class="flex-1 p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">
+                By {{ event.organizer }}
+              </span>
+              {% if event.time %}
+              <span class="flex items-center text-gray-400 text-xs">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                {{ event.time|time:"g:i A" }}
+              </span>
+              {% endif %}
+            </div>
+
+            <h3 class="text-xl font-bold text-gray-900 mb-3">
+              {{ event.title }}
+            </h3>
+            
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">
+              {{ event.description|truncatewords:20 }}
+            </p>
+          </div>
+
+          <a href="#" class="group w-full flex items-center justify-center px-4 py-3 border border-transparent text-sm font-medium rounded-lg text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors">
+            View Details
+            <svg class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+        </div>
+      </article>
+
+      {% empty %}
+      <div class="col-span-full flex flex-col items-center justify-center text-center p-12 bg-white rounded-2xl shadow-sm border border-gray-200 border-dashed">
+        <div class="p-4 rounded-full bg-gray-50 mb-4">
+          <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+        </div>
+        <h3 class="text-lg font-medium text-gray-900">No events found</h3>
+        <p class="mt-1 text-gray-500">Check back later for new updates.</p>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</body>
+</html>

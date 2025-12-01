@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ quiz.title }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    /* Custom animation for selection */
+    .option-transition { transition: all 0.2s ease-in-out; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen py-12 px-4 sm:px-6">
+
+  <div class="max-w-3xl mx-auto">
+    
+    <div class="bg-white rounded-3xl shadow-xl overflow-hidden mb-10 border border-gray-100">
+      <div class="h-24 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center">
+        <div class="text-white opacity-20 text-6xl font-bold">?</div>
+      </div>
+      <div class="px-8 py-8 text-center relative">
+        <div class="absolute -top-10 left-1/2 transform -translate-x-1/2 bg-white p-2 rounded-2xl shadow-lg">
+           <div class="h-16 w-16 bg-indigo-50 rounded-xl flex items-center justify-center text-3xl text-indigo-600">
+             📝
+           </div>
+        </div>
+        
+        <h1 class="mt-8 text-3xl font-bold text-gray-900">{{ quiz.title }}</h1>
+        <p class="mt-2 text-gray-500">Answer all questions to complete the challenge.</p>
+      </div>
+    </div>
+
+    <form action="{% url 'submit_quiz' quiz.id %}" method="POST" class="space-y-8">
+      {% csrf_token %} 
+      
+      <div class="bg-white p-8 rounded-2xl shadow-sm border-l-4 border-indigo-500">
+        <label class="block text-sm font-semibold text-gray-700 uppercase tracking-wide mb-3">
+          Candidate Name
+        </label>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+          </div>
+          <input type="text" name="user_name" required placeholder="Enter your full name" 
+                 class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg leading-5 bg-gray-50 placeholder-gray-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out sm:text-sm">
+        </div>
+      </div>
+
+      {% for q in questions %} 
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-300">
+        
+        <div class="bg-gray-50 px-6 py-4 border-b border-gray-100 flex items-start gap-4">
+          <span class="flex-shrink-0 flex items-center justify-center h-8 w-8 rounded-full bg-indigo-600 text-white text-sm font-bold">
+            {{ forloop.counter }}
+          </span>
+          <p class="text-lg font-medium text-gray-900 leading-snug pt-0.5">
+            {{ q.text }}
+          </p>
+        </div>
+
+        <div class="p-6 space-y-3">
+          {% for ans in q.answer_set.all %} 
+          <div class="relative">
+            <input class="peer sr-only" type="radio" name="{{ q.id }}" value="{{ ans.id }}" id="ans_{{ ans.id }}" required>
+            
+            <label class="flex items-center p-4 rounded-xl border-2 border-gray-100 bg-white cursor-pointer hover:bg-gray-50 hover:border-indigo-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-900 transition-all duration-200" for="ans_{{ ans.id }}">
+              
+              <div class="flex-shrink-0 h-5 w-5 rounded-full border-2 border-gray-300 peer-checked:border-indigo-600 peer-checked:bg-indigo-600 flex items-center justify-center mr-3 transition-colors">
+                <div class="h-2 w-2 rounded-full bg-white opacity-0 peer-checked:opacity-100"></div>
+              </div>
+              
+              <span class="text-gray-700 font-medium peer-checked:font-semibold">
+                {{ ans.text }}
+              </span>
+            </label>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+
+      <div class="pt-6 pb-12">
+        <button type="submit" class="group relative w-full flex justify-center py-4 px-4 border border-transparent text-lg font-bold rounded-xl text-white bg-gray-900 hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all duration-300 shadow-lg transform hover:-translate-y-1">
+          <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+            <svg class="h-5 w-5 text-indigo-400 group-hover:text-indigo-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+          Submit Answers
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+</body>
+</html>

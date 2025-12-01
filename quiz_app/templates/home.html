@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+
+  <div class="sm:mx-auto sm:w-full sm:max-w-4xl">
+    <div class="text-center mb-10">
+      <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight sm:text-5xl">
+        Your Dashboard
+      </h1>
+      <p class="mt-3 text-xl text-gray-500">
+        Select an activity to get started
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-2 px-4 sm:px-0">
+
+      <!-- EVENTS CARD -->
+      <div class="relative group bg-white overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:-translate-y-1 border border-gray-100">
+        <div class="px-6 py-8 sm:p-10">
+          <div class="flex items-center justify-center h-16 w-16 rounded-xl bg-indigo-100 text-indigo-600 mb-6 mx-auto group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+            </svg>
+          </div>
+          <div class="text-center">
+            <h3 class="text-2xl font-bold text-gray-900">Upcoming Events</h3>
+            <p class="mt-4 text-gray-500 text-sm leading-relaxed">
+              Explore workshops, hackathons, and meetups happening around you.
+            </p>
+          </div>
+          <div class="mt-8">
+            <a href="{% url 'events' %}" class="block w-full py-3 px-4 rounded-lg shadow bg-indigo-600 text-white text-center font-medium hover:bg-indigo-700 transition-colors">
+              Browse Events →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ CARD -->
+      <div class="relative group bg-white overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:-translate-y-1 border border-gray-100">
+        <div class="px-6 py-8 sm:p-10">
+          <div class="flex items-center justify-center h-16 w-16 rounded-xl bg-rose-100 text-rose-600 mb-6 mx-auto group-hover:bg-rose-600 group-hover:text-white transition-colors duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.854 1.566-2.19l.525-.192a6.02 6.02 0 003.498-4.992l.067-.532a6.02 6.02 0 00-3.328-5.917l-.89-.356a5.98 5.98 0 00-6.196 0l-.89.356a6.02 6.02 0 00-3.328 5.917l.067.532a6.02 6.02 0 003.498 4.992l.525.192c.908.336 1.566 1.207 1.566 2.19H14.25z" />
+            </svg>
+          </div>
+          <div class="text-center">
+            <h3 class="text-2xl font-bold text-gray-900">Skill Quizzes</h3>
+            <p class="mt-4 text-gray-500 text-sm leading-relaxed">
+              Test your knowledge and track progress through interactive quizzes.
+            </p>
+          </div>
+          <div class="mt-8">
+            <a href="{% url 'quiz_list' %}" class="block w-full py-3 px-4 rounded-lg shadow bg-rose-600 text-white text-center font-medium hover:bg-rose-700 transition-colors">
+              Start Quiz →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGIN CARD (NEW) -->
+      <div class="relative group bg-white overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:-translate-y-1 border border-gray-100 md:col-span-2">
+        <div class="px-6 py-8 sm:p-10">
+          <div class="flex items-center justify-center h-16 w-16 rounded-xl bg-emerald-100 text-emerald-600 mb-6 mx-auto group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15 11H3m12 0l-4-4m4 4l-4 4m6-9h2a2 2 0 012 2v10a2 2 0 01-2 2h-2"/>
+            </svg>
+          </div>
+
+          <div class="text-center">
+            <h3 class="text-2xl font-bold text-gray-900">Login</h3>
+            <p class="mt-4 text-gray-500 text-sm leading-relaxed">
+              Access your account to continue your progress and explore more features.
+            </p>
+          </div>
+
+          <div class="mt-8">
+            <a href="{% url 'login' %}" class="block w-full py-3 px-4 rounded-lg shadow bg-emerald-600 text-white text-center font-medium hover:bg-emerald-700 transition-colors">
+              Login →
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
